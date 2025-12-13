@@ -1,7 +1,5 @@
 package com.pragma.powerup.infrastructure.out.jpa.security.adapter;
 
-import com.pragma.powerup.infrastructure.out.jpa.entity.UserEntity;
-import com.pragma.powerup.infrastructure.out.jpa.repository.IUserRepository;
 import com.pragma.powerup.infrastructure.out.jpa.security.config.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
