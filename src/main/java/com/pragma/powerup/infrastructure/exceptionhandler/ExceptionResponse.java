@@ -4,7 +4,7 @@ import lombok.Getter;
 
 @Getter
 public enum ExceptionResponse {
-    EMAIL_ALREADY_USED("Ya existe un usuario con ese correo electronico");
+    NOTIFICATION_NO_SEND("El mensaje no pudo ser enviado");
 
     private final String message;
 
