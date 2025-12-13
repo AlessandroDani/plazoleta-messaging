@@ -23,22 +23,19 @@ ext {
 	mapstructVersion = "1.5.2.Final"
 	lombokVersion = "1.18.24"
 	lombokMapstructBindingVersion = "0.2.0"
-	mySqlConnectorVersion = "8.0.32"
 	openApiVersion = "1.6.11"
 }
 
 
 
 dependencies {
-	implementation "org.springframework.boot:spring-boot-starter-data-jpa:${springBootVersion}"
 	implementation "org.springframework.boot:spring-boot-starter-validation:${springBootVersion}"
 	implementation "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation("com.auth0:java-jwt:4.4.0")
+    implementation "com.twilio.sdk:twilio:10.9.2"
 	developmentOnly "org.springframework.boot:spring-boot-devtools:${springBootVersion}"
 	testImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-
-	runtimeOnly "mysql:mysql-connector-java:${mySqlConnectorVersion}"
 
 	implementation "org.mapstruct:mapstruct:${mapstructVersion}"
 	compileOnly "org.projectlombok:lombok:${lombokVersion}"
