@@ -1,4 +1,4 @@
-package com.pragma.powerup.infrastructure.out.twilio.adapter.configuration;
+package com.pragma.powerup.infrastructure.out.twilio.configuration;
 
 import lombok.Getter;
 import lombok.Setter;

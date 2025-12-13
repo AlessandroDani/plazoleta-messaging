@@ -1,4 +1,4 @@
-package com.pragma.powerup.infrastructure.out.jpa.security.config;
+package com.pragma.powerup.infrastructure.out.security.config;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;

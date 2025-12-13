@@ -1,4 +1,4 @@
-package com.pragma.powerup.infrastructure.out.jpa.security.config;
+package com.pragma.powerup.infrastructure.out.security.config;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;

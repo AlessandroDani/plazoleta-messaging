@@ -2,7 +2,7 @@ package com.pragma.powerup.infrastructure.out.twilio.adapter;
 
 import com.pragma.powerup.domain.spi.ISmsGatewayPort;
 import com.pragma.powerup.infrastructure.exception.NotificationFailedException;
-import com.pragma.powerup.infrastructure.out.twilio.adapter.configuration.TwilioConfiguration;
+import com.pragma.powerup.infrastructure.out.twilio.configuration.TwilioConfiguration;
 import com.twilio.Twilio;
 import com.twilio.exception.ApiException;
 import com.twilio.rest.api.v2010.account.Message;
