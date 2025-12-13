@@ -1,11 +1,5 @@
 package com.pragma.powerup.domain.usecase;
 
-import com.pragma.powerup.domain.exception.*;
-import com.pragma.powerup.domain.model.Role;
-import com.pragma.powerup.domain.model.User;
-import com.pragma.powerup.domain.spi.IPasswordEncoderPort;
-import com.pragma.powerup.domain.spi.IRolePersistencePort;
-import com.pragma.powerup.domain.spi.IUserPersistencePort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
