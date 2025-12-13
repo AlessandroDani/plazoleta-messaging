@@ -1,4 +1,4 @@
-package com.pragma.powerup.infrastructure.out.jpa.security.config;
+package com.pragma.powerup.infrastructure.out.security.config;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -18,11 +18,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class WebSecurityConfig {
 
     private final JwtFilter jwtFilter;
-    private final AuthExceptionEntryPoint authExceptionEntryPoint;
-    private final CustomAccessDeniedHandler customAccessDeniedHandler;
 
-    private static final String ADMIN = "ADMINISTRADOR";
-    private static final String OWNER = "PROPIETARIO";
+    private static final String EMPLOYEE = "EMPLEADO";
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -31,16 +28,9 @@ public class WebSecurityConfig {
                 .cors().and()
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
                 .exceptionHandling()
-                .authenticationEntryPoint(authExceptionEntryPoint)
-                .accessDeniedHandler(customAccessDeniedHandler)
                 .and()
                 .authorizeRequests()
-                .antMatchers(HttpMethod.POST, "/api/auth/**").permitAll()
-                .antMatchers(HttpMethod.POST, "/api/usuarios/clientes").permitAll()
-                .antMatchers(HttpMethod.GET, "/api/usuarios/{id}").hasRole(ADMIN)
-                .antMatchers(HttpMethod.GET, "/api/usuarios/check-role/{userId}/{roleName}").hasAnyRole(ADMIN,OWNER)
-                .antMatchers(HttpMethod.POST, "/api/usuarios/propietarios").hasRole(ADMIN)
-                .antMatchers(HttpMethod.POST, "/api/usuarios/empleados").hasRole(OWNER)
+                .antMatchers(HttpMethod.POST, "/api/").permitAll()
                 .antMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .anyRequest()
                 .authenticated()
