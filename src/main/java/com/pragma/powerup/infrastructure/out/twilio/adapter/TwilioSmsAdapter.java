@@ -9,18 +9,25 @@ import com.twilio.rest.api.v2010.account.Message;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.PostConstruct;
+
 @Component
 @RequiredArgsConstructor
 public class TwilioSmsAdapter implements ISmsGatewayPort {
 
     private final TwilioConfiguration twilioConfiguration;
+
+    @PostConstruct
+    public void init() {
+        Twilio.init(twilioConfiguration.getAccountSid(), twilioConfiguration.getAuthToken());
+    }
+
     @Override
     public void sendSMS(String phoneNumber, String message) {
         try{
-            Twilio.init(twilioConfiguration.getAccountSid(), twilioConfiguration.getAuthToken());
-            Message msg = Message.creator(
-                    new com.twilio.type.PhoneNumber("+573013257024"),
-                    "MGc018bb329db8ac49a93dae15b2b60158",
+            Message.creator(
+                    new com.twilio.type.PhoneNumber(phoneNumber),
+                    twilioConfiguration.getFromNumber(),
                     message
             ).create();
         }catch(ApiException e){
