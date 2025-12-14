@@ -42,4 +42,13 @@ public class JwtUtil {
     public String getUsername(String jwt) {
         return JWT.require(algorithm).build().verify(jwt).getSubject();
     }
+
+    public String getRole(String jwt) {
+        return JWT.require(algorithm).build().verify(jwt).getClaim("role").asString();
+    }
+
+    public Long getId(String jwt) {
+        return JWT.require(algorithm).build().verify(jwt).getClaim("id").asLong();
+    }
+
 }

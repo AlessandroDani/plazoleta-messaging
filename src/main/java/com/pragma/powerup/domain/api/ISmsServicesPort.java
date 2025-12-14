@@ -1,6 +1,7 @@
 package com.pragma.powerup.domain.api;
 
-public interface ISmsServicesPort {
-    void sendSMS(String phoneNumber, String message);
+import com.pragma.powerup.domain.model.SmsMessage;
 
+public interface ISmsServicesPort {
+    void sendSMS(SmsMessage smsMessage);
 }
