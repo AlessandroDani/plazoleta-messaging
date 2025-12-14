@@ -3,9 +3,9 @@ package com.pragma.powerup.infrastructure.out.security.config;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -14,15 +14,15 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
 
 
 @Component
 @RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
     private final JwtUtil jwtUtil;
-    private final UserDetailsService userDetailsService;
 
-    @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
 
@@ -38,11 +38,25 @@ public class JwtFilter extends OncePerRequestFilter {
             return;
         }
 
+        Long id = jwtUtil.getId(jwt);
         String username = jwtUtil.getUsername(jwt);
-        User user = (User) userDetailsService.loadUserByUsername(username);
+        String roleName = jwtUtil.getRole(jwt);
+
+
+        List<GrantedAuthority> authorities = Collections.singletonList(
+                new SimpleGrantedAuthority(roleName)
+        );
+
+        CustomUserDetails userDetails = new CustomUserDetails(
+                username,
+                "",
+                authorities,
+                id,
+                roleName
+        );
 
         UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(
-                user.getUsername(), user.getPassword(), user.getAuthorities()
+                userDetails, null, authorities
         );
 
         SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
