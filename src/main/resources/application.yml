@@ -12,7 +12,7 @@ jwt:
 twilio:
   account-sid: "***REMOVED***"
   auth-token: "***REMOVED***"
-  from-number: "***REMOVED***"
+  from-number: "MGc018bb329db8ac49a93dae15b2b60158"
 
 
 appTitle: "Microservicio de Mensajeria, Arquitectura Hexagonal"
