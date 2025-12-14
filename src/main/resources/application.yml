@@ -10,9 +10,9 @@ jwt:
   secret: dev-secret
 
 twilio:
-  account-sid: "AC23572bcdeb981c16a352193e5f366023"
-  auth-token: "2320a869dd168884a48603b61fb9cbbb"
-  from-number: "MGc018bb329db8ac49a93dae15b2b60158"
+  account-sid: "${TWILIO_ACCOUNT_SID}"
+  auth-token: "${TWILIO_AUTH_TOKEN}"
+  from-number: "${TWILIO_MESSAGING_SERVICE_SID}"
 
 
 appTitle: "Microservicio de Mensajeria, Arquitectura Hexagonal"
