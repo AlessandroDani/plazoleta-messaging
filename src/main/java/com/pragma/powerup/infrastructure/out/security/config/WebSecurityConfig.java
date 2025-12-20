@@ -1,5 +1,6 @@
 package com.pragma.powerup.infrastructure.out.security.config;
 
+import com.pragma.powerup.domain.model.RoleEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,7 +18,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @RequiredArgsConstructor
 public class WebSecurityConfig {
 
-    private static final String EMPLOYEE = "EMPLEADO";
+    private static final String EMPLOYEE = RoleEnum.EMPLOYEE.getDbName();
     private final JwtFilter jwtFilter;
     private final CustomAccessDeniedHandler customAccessDeniedHandler;
 
