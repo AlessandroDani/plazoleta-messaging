@@ -11,7 +11,6 @@
 * ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=java&logoColor=white)
 * ![Spring](https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
 * ![Gradle](https://img.shields.io/badge/Gradle-02303A.svg?style=for-the-badge&logo=Gradle&logoColor=white)
-* ![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
 
 
 <!-- GETTING STARTED -->
@@ -23,7 +22,6 @@ To get a local copy up and running follow these steps.
 
 * JDK 11 [https://jdk.java.net/java-se-ri/11](https://jdk.java.net/java-se-ri/11)
 * Gradle [https://gradle.org/install/](https://gradle.org/install/)
-* MySQL [https://dev.mysql.com/downloads/installer/](https://dev.mysql.com/downloads/installer/)
 
 ### Recommended Tools
 * IntelliJ Community [https://www.jetbrains.com/idea/download/](https://www.jetbrains.com/idea/download/)
@@ -36,17 +34,15 @@ To get a local copy up and running follow these steps.
    ```sh
    cd power-up-arquetipo
    ```
-3. Create a new database in MySQL called powerup
-4. Update the database connection settings 
-   ```yml
-   # src/main/resources/application.yml   
-   spring:
-      datasource:
-          url: jdbc:mysql://localhost/powerup
-          username: root
-          password: 1234
-   ```
+### Environment Variables
+To run this microservice, you need to configure the following environment variables in your IDE or system:
 
+| Variable | Description |
+| :--- | :--- |
+| `TWILIO_ACCOUNT_SID` | Your unique Twilio Account identifier. |
+| `TWILIO_AUTH_TOKEN` | Secret token provided by Twilio. |
+| `TWILIO_PHONE_NUMBER` | The virtual phone number assigned to your account. |
+| `JWT_SECRET_KEY` | Secret key used to validate tokens from the User Microservice. |
 <!-- USAGE -->
 ## Usage
 
