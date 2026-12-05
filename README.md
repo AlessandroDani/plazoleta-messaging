@@ -42,7 +42,7 @@ To run this microservice, you need to configure the following environment variab
 | `TWILIO_ACCOUNT_SID` | Your unique Twilio Account identifier. |
 | `TWILIO_AUTH_TOKEN` | Secret token provided by Twilio. |
 | `TWILIO_PHONE_NUMBER` | The virtual phone number assigned to your account. |
-| `JWT_SECRET_KEY` | Secret key used to validate tokens from the User Microservice. |
+| `JWT_SECRET` | Secret key used to validate tokens from the User Microservice. |
 <!-- USAGE -->
 ## Usage
 
