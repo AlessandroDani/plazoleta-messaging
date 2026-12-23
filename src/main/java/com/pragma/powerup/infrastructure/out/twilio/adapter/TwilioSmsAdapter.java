@@ -1,7 +1,7 @@
 package com.pragma.powerup.infrastructure.out.twilio.adapter;
 
 import com.pragma.powerup.domain.spi.ISmsGatewayPort;
-import com.pragma.powerup.infrastructure.exception.NotificationFailedException;
+import com.pragma.powerup.infrastructure.exception.ExternalServiceException;
 import com.pragma.powerup.infrastructure.out.twilio.configuration.TwilioConfiguration;
 import com.twilio.Twilio;
 import com.twilio.exception.ApiException;
@@ -24,15 +24,14 @@ public class TwilioSmsAdapter implements ISmsGatewayPort {
 
     @Override
     public void sendSMS(String phoneNumber, String message) {
-        try{
+        try {
             Message.creator(
                     new com.twilio.type.PhoneNumber(phoneNumber),
                     twilioConfiguration.getFromNumber(),
                     message
             ).create();
-        }catch(ApiException e){
-            throw new NotificationFailedException();
-
+        } catch (ApiException e) {
+            throw new ExternalServiceException("No se pudo enviar el SMS a través de Twilio.", e);
         }
     }
 }
