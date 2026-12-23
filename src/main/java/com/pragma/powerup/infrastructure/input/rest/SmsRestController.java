@@ -2,7 +2,7 @@ package com.pragma.powerup.infrastructure.input.rest;
 
 import com.pragma.powerup.application.dto.request.SmsRequestDto;
 import com.pragma.powerup.application.handler.ISmsHandler;
-import com.pragma.powerup.infrastructure.exceptionhandler.ErrorResponseDto;
+import com.pragma.powerup.infrastructure.exceptionhandler.ErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -29,10 +29,11 @@ public class SmsRestController {
             description = "Este endpoint es invocado por un Empleado para notificar al cliente que su pedido está 'Listo' o 'Preparandose'. Requiere autorización JWT con el rol ROLE_EMPLEADO.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Mensaje procesado para envío exitosamente."),
-            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos (ej. número de teléfono mal formado).", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class))),
-            @ApiResponse(responseCode = "401", description = "No autorizado (Token JWT faltante o inválido).",  content = @Content(schema = @Schema(implementation = ErrorResponseDto.class))),
-            @ApiResponse(responseCode = "403", description = "Acceso denegado (El usuario no tiene el rol EMPLEADO).", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class))),
-            @ApiResponse(responseCode = "500", description = "Error interno del servidor o fallo de la pasarela de Twilio.", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class))),
+            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos (ej. número de teléfono mal formado).", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "401", description = "No autorizado (Token JWT faltante o inválido).",  content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "403", description = "Acceso denegado (El usuario no tiene el rol EMPLEADO).", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "502", description = "Twilio no pudo enviar el mensaje.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
     })
     @PostMapping("/send")
     public ResponseEntity<Void> sendSms(@RequestBody SmsRequestDto smsRequest) {
